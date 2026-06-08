@@ -68,7 +68,7 @@
 
     /* ─── RESET & BASE ────────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; scroll-behavior: smooth; }
+    html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Nunito', sans-serif;
       background: var(--bg);
@@ -662,9 +662,14 @@
       .test-mode-grid { grid-template-columns: 1fr; }
       .results-stats-row { flex-wrap: wrap; }
       .modal-topics-grid { grid-template-columns: repeat(2,1fr); }
-      .navbar-tab { padding: 7px 10px; font-size: .8rem; }
       .level-grid { grid-template-columns: 1fr; }
       .q-dots { gap: 5px; }
+      /* Navbar: wrap to two rows so tabs don't overflow */
+      .navbar-inner { flex-wrap: wrap; padding: 8px 16px; gap: 6px; }
+      .navbar-tabs  { width: 100%; margin-left: 0; justify-content: center; gap: 6px; }
+      .navbar-tab   { flex: 1; text-align: center; padding: 7px 6px; font-size: .8rem; }
+      /* Page wrap: tighter padding on small screens */
+      .page-wrap    { padding: 20px 16px 60px; }
     }
   </style>
 </head>
